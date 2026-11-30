@@ -2,7 +2,7 @@
   {
     "id": "ACCI",
     "id_ext": "ACC",
-    "name": "Acciona Recarga Portugal",
+    "name": "ACCIONA",
     "country_code": "PT",
     "website": null,
     "vat_id": "517229765",
@@ -24,7 +24,7 @@
   {
     "id": "ATLA",
     "id_ext": "ATL",
-    "name": "Atlante Infra Portugal, S.A",
+    "name": "Atlante",
     "country_code": "PT",
     "website": null,
     "vat_id": "513989536",
@@ -35,7 +35,7 @@
   {
     "id": "AUCH",
     "id_ext": "AUC",
-    "name": "Auchan Retail Portugal S.A",
+    "name": "Auchan",
     "country_code": "PT",
     "website": null,
     "vat_id": "503003808",
@@ -68,7 +68,7 @@
   {
     "id": "BINT",
     "id_ext": "INT",
-    "name": "Bluint - Engenharia e Tecnologias Integradas, Unipessoal, Lda",
+    "name": "Bluint",
     "country_code": "PT",
     "website": "https://bluint.pt/",
     "vat_id": "517398168",
@@ -123,7 +123,7 @@
   {
     "id": "CEPS",
     "id_ext": "CPS",
-    "name": "Cepsa Portuguesa Petroleos",
+    "name": "Moeve",
     "country_code": "PT",
     "website": "https://cepsa.pt",
     "vat_id": "500513295",
@@ -134,9 +134,9 @@
   {
     "id": "CEVE",
     "id_ext": "CEV",
-    "name": "Cooperativa Elétrica de Vale d´Este",
+    "name": "CEVE",
     "country_code": "PT",
-    "website": null,
+    "website": "https://www.ceve.pt",
     "vat_id": "500960577",
     "telephone": "252309651",
     "display_name": "Cooperativa CEVE",
@@ -173,6 +173,17 @@
     "vat_id": "517820358",
     "telephone": "213933190",
     "display_name": "ConectaMais",
+    "parent_id": null
+  },
+  {
+    "id": "CONT",
+    "id_ext": "CNT",
+    "name": "Modelo Continente Hipermercados, S.A.",
+    "country_code": "PT",
+    "website": null,
+    "vat_id": null,
+    "telephone": "218247247",
+    "display_name": null,
     "parent_id": null
   },
   {
@@ -310,7 +321,7 @@
   {
     "id": "EVAE",
     "id_ext": "EVA",
-    "name": "EVAZ Energy, LDA",
+    "name": "EVAZ Energy",
     "country_code": "PT",
     "website": null,
     "vat_id": "518378462",
@@ -398,7 +409,7 @@
   {
     "id": "FCTO",
     "id_ext": "FCT",
-    "name": "Iberdrola | bp pulse",
+    "name": "Iberdrola | BP Pulse",
     "country_code": "PT",
     "website": null,
     "vat_id": "517696010",
@@ -486,7 +497,7 @@
   {
     "id": "GRCA",
     "id_ext": "GRC",
-    "name": "Grcapp, Unipessoal Lda",
+    "name": "GRCAPP",
     "country_code": "PT",
     "website": "https://www.evaz.energy",
     "vat_id": "509976719",
@@ -530,9 +541,9 @@
   {
     "id": "HIGH",
     "id_ext": "HGP",
-    "name": "High Green Power, Unipessoal Lda.",
+    "name": "HighGreenPower",
     "country_code": "PT",
-    "website": "https://www.highgreenpower.pt/",
+    "website": null,
     "vat_id": "514377119",
     "telephone": "304503212",
     "display_name": "High Green Power",
@@ -584,12 +595,12 @@
   },
   {
     "id": "INTV",
-    "id_ext": "ITV",
-    "name": "Instavolt Portugal Lda.",
+    "id_ext": "",
+    "name": "INTV",
     "country_code": "PT",
     "website": null,
     "vat_id": "517045320",
-    "telephone": "932117315",
+    "telephone": null,
     "display_name": "Instavolt",
     "parent_id": null
   },
@@ -629,9 +640,9 @@
   {
     "id": "KLCS",
     "id_ext": "KLS",
-    "name": "Kilometer Low Cost II Serviços, SA",
+    "name": "KLC",
     "country_code": "PT",
-    "website": "https://kmlowcost.com/",
+    "website": null,
     "vat_id": "517213575",
     "telephone": "234037102",
     "display_name": "Kilometer Low Cost",
@@ -683,12 +694,12 @@
   },
   {
     "id": "MAKS",
-    "id_ext": "MAK",
-    "name": "Maksu",
+    "id_ext": "",
+    "name": "MAKS",
     "country_code": "PT",
-    "website": "http://evportugal.maksu.com/pt",
+    "website": null,
     "vat_id": "510711464",
-    "telephone": "213847300",
+    "telephone": null,
     "display_name": "Maksu",
     "parent_id": null
   },
@@ -706,7 +717,7 @@
   {
     "id": "MLTR",
     "id_ext": "MLT",
-    "name": "Mobiletric",
+    "name": "Galp | Mobiletric",
     "country_code": "PT",
     "website": null,
     "vat_id": "999999999",
@@ -739,7 +750,7 @@
   {
     "id": "MOON",
     "id_ext": "MOO",
-    "name": "Siva - Sociedade de Importação de Veículos Automóveis / (sub-CEME da Iberdola)",
+    "name": "MOON",
     "country_code": "PT",
     "website": "https://moon-power.pt",
     "vat_id": "500301522",
@@ -860,7 +871,7 @@
   {
     "id": "REMO",
     "id_ext": "REM",
-    "name": "MOTA-ENGIL REMO CHARGING S.A",
+    "name": "REMO",
     "country_code": "PT",
     "website": null,
     "vat_id": "518623785",
@@ -871,9 +882,9 @@
   {
     "id": "REPS",
     "id_ext": "REP",
-    "name": "REPSOL PORTUGUESA LDA",
+    "name": "REPSOL Portuguesa Lda",
     "country_code": "PT",
-    "website": "https://www.repsol.pt/particulares/",
+    "website": null,
     "vat_id": "500246963",
     "telephone": "213119000",
     "display_name": "Repsol",
@@ -1035,13 +1046,24 @@
   },
   {
     "id": "ZUND",
-    "id_ext": "ZUN",
-    "name": "Grupo Easycharger, SL",
+    "id_ext": "ZND",
+    "name": "Zunder",
     "country_code": "PT",
     "website": null,
     "vat_id": "A34277434",
     "telephone": "+34979300500",
     "display_name": "Zunder",
+    "parent_id": null
+  },
+  {
+    "id": "ZUNP",
+    "id_ext": "ZUP",
+    "name": "Zunder Portugal",
+    "country_code": "PT",
+    "website": null,
+    "vat_id": null,
+    "telephone": "+34979300500",
+    "display_name": null,
     "parent_id": null
   }
 ]
