@@ -9,12 +9,19 @@ URL = "https://infocar.dgt.es/datex2/v3/miterd/EnergyInfrastructureTablePublicat
 PATH = "data/raw/electrolineras.xml"
 OUTPUT_PATH = "data/naps/spain/locations.json"
 FORCE_DOWNLOAD = False
+DOWNLOAD_TIMEOUT = 60
+DOWNLOAD_RETRIES = 5
 
 
 def update_locations():
 
     # Download XML from spanish NAP:
-    Download(url=URL, path=PATH).download(force=FORCE_DOWNLOAD)
+    Download(
+        url=URL,
+        path=PATH,
+        timeout=DOWNLOAD_TIMEOUT,
+        retries=DOWNLOAD_RETRIES,
+    ).download(force=FORCE_DOWNLOAD)
 
     # Convert to JSON:
     path_json = xml_to_json(PATH, force_if_exists=FORCE_DOWNLOAD)

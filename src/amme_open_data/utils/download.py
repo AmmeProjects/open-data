@@ -1,9 +1,13 @@
+import logging
 import os
 import time
 
 import requests
 from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
+
+logger = logging.getLogger(__name__)
+
+RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
 
 class Download:
@@ -22,17 +26,9 @@ class Download:
         self.timeout = timeout
 
     def _build_session(self) -> requests.Session:
-        retry = Retry(
-            total=self.retries,
-            connect=self.retries,
-            read=self.retries,
-            status=self.retries,
-            backoff_factor=self.backoff_factor,
-            status_forcelist=(429, 500, 502, 503, 504),
-            allowed_methods=frozenset({"GET", "HEAD"}),
-            raise_on_status=False,
-        )
-        adapter = HTTPAdapter(max_retries=retry)
+        # Disable urllib3's internal retry loop so total attempts are strictly
+        # bounded by the explicit retry loop in download().
+        adapter = HTTPAdapter(max_retries=0)
         session = requests.Session()
         session.mount("http://", adapter)
         session.mount("https://", adapter)
@@ -51,13 +47,20 @@ class Download:
         if not force and os.path.exists(self.path):
             return
 
-        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
         tmp_path = f"{self.path}.tmp"
 
         with self._build_session() as session:
             last_exc: Exception | None = None
             for attempt in range(1, self.retries + 1):
                 try:
+                    logger.info(
+                        "Downloading %s (attempt %d/%d, timeout=%ss)",
+                        self.url,
+                        attempt,
+                        self.retries,
+                        self.timeout,
+                    )
                     with session.get(
                         self.url, stream=True, timeout=self.timeout
                     ) as response:
@@ -67,13 +70,29 @@ class Download:
                                 if chunk:
                                     fp.write(chunk)
                     os.replace(tmp_path, self.path)
+                    logger.info("Downloaded %s to %s", self.url, self.path)
                     return
+                except requests.HTTPError as exc:
+                    if (
+                        exc.response is not None
+                        and exc.response.status_code not in RETRYABLE_STATUS_CODES
+                    ):
+                        raise
+                    last_exc = exc
                 except requests.RequestException as exc:
                     last_exc = exc
-                    if os.path.exists(tmp_path):
-                        os.remove(tmp_path)
-                    if attempt < self.retries:
-                        delay = self.backoff_factor * (2 ** (attempt - 1))
-                        time.sleep(delay)
+
+                if os.path.exists(tmp_path):
+                    os.remove(tmp_path)
+                if attempt < self.retries:
+                    delay = self.backoff_factor * (2 ** (attempt - 1))
+                    logger.warning(
+                        "Download failed on attempt %d/%d (%s); retrying in %.1fs",
+                        attempt,
+                        self.retries,
+                        last_exc,
+                        delay,
+                    )
+                    time.sleep(delay)
             if last_exc is not None:
                 raise last_exc

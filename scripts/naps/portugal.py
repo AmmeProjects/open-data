@@ -1,4 +1,5 @@
 import json
+import logging
 
 from amme_open_data.mappers.naps.portugal import extract_cpos, parse_nap_data
 from amme_open_data.utils.download import Download
@@ -10,12 +11,21 @@ PATH = "data/raw/portugal_mobie_static.xml"
 OUTPUT_PATH = "data/naps/portugal/locations.json"
 CPO_OUTPUT_PATH = "data/naps/portugal/cpos.json"
 FORCE_DOWNLOAD = True
+DOWNLOAD_TIMEOUT = 60
+DOWNLOAD_RETRIES = 5
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s")
 
 
 def update_locations():
 
     # Download XML from Portuguese NAP:
-    Download(url=URL, path=PATH).download(force=FORCE_DOWNLOAD)
+    Download(
+        url=URL,
+        path=PATH,
+        timeout=DOWNLOAD_TIMEOUT,
+        retries=DOWNLOAD_RETRIES,
+    ).download(force=FORCE_DOWNLOAD)
 
     # Convert to JSON:
     path_json = xml_to_json(PATH, force_if_exists=FORCE_DOWNLOAD)
