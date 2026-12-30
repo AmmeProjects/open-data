@@ -61,7 +61,8 @@ cpos:
     display_name: "Cascais Proxima"
     vat_id: "504853635"
   - id: DTEI
-    display_name: "DTE Instalações"
+    display_name: "e-flow (DTE)"
+    website: "https://dte.pt/areas-de-negocio/e-flow/"
     vat_id: "501866116"
   - id: ECOI
     display_name: "Ecoinside"
