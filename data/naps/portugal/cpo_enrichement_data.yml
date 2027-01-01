@@ -45,6 +45,12 @@ cpos:
     website: "https://feed.continente.pt/lojas/plug-charge"
     telephone: "+351 210 19 19 19"
     vat_id: "502011475"
+  - id: CONT
+    display_name: "Continente"
+    id_ext: "CONTINENTE"
+    website: "https://feed.continente.pt/lojas/plug-charge"
+    telephone: "+351 210 19 19 19"
+    vat_id: "502011475"
   - id: CEVE
     display_name: "Cooperativa CEVE"
     vat_id: "500960577"

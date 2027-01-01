@@ -180,10 +180,10 @@
     "id_ext": "CNT",
     "name": "Modelo Continente Hipermercados, S.A.",
     "country_code": "PT",
-    "website": null,
-    "vat_id": null,
-    "telephone": "218247247",
-    "display_name": null,
+    "website": "https://feed.continente.pt/lojas/plug-charge",
+    "vat_id": "502011475",
+    "telephone": "+351210191919",
+    "display_name": "Continente",
     "parent_id": null
   },
   {
@@ -213,10 +213,10 @@
     "id_ext": "DTE",
     "name": "DTE, Instalacoes Especiais",
     "country_code": "PT",
-    "website": null,
+    "website": "https://dte.pt/areas-de-negocio/e-flow/",
     "vat_id": "501866116",
     "telephone": "914108184",
-    "display_name": "DTE Instalações",
+    "display_name": "e-flow (DTE)",
     "parent_id": null
   },
   {
@@ -486,9 +486,9 @@
   {
     "id": "GOLD",
     "id_ext": "GLD",
-    "name": "Goldenergy",
+    "name": "Gold Energy",
     "country_code": "PT",
-    "website": null,
+    "website": "https://goldenergy.pt",
     "vat_id": "507857542",
     "telephone": "259348634",
     "display_name": "Gold Energy",
